@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+model Author {
+  id          String @id @default(uuid())
+  name        String
+  birth_year  Int?
+  nationality String?
+  biography   String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  books Book[]
+}
+
+model Book {
+  id               String  @id @default(uuid())
+  title            String
+  author_id        String
+  isbn             String? @unique
+  publication_year Int?
+  genre            String?
+  pages            Int?
+  available        Boolean  @default(true)
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt 
+
+  author Author @relation(fields: [author_id], references: [id], onDelete: Cascade)
+}
